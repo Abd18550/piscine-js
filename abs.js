@@ -4,6 +4,6 @@ function isPositive(num) {
 }
 
 function abs(num) {
-    if (num > 0) return num;
-    if (num <= 0) return -num;
+    if (num >= 0) return num;
+    if (num < 0) return -num;
 }
