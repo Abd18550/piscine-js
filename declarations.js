@@ -1,5 +1,5 @@
 const escapeStr = '`, \\, /, " \''
-const arr = [4, '2']
+const arr = [4, '2'];
 const obj = {
     str: 'abd',
     num: 7,
@@ -7,9 +7,10 @@ const obj = {
     undef: undefined,
 }
 const nested = {
+    arr: [4, undefined, '2'],
     obj:
     {
-    arr: [4, undefined, '2'],
+    str: 'abd',
     num: 9,
     bool: true,
     }
