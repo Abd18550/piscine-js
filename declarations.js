@@ -15,4 +15,4 @@ const nested = {
     bool: true,
     }
 }
-Object.freeze(obj, nested, arr);
+Object.freeze(nested.obj, nested, nested.arr, obj);
