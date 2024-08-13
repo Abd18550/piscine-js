@@ -1,7 +1,7 @@
 const escapeStr = '`, \\, /, " \''
 const arr = [4, '2']
 const obj = {
-    str: "abd",
+    str: 'abd',
     num: 7,
     bool: false,
     undef: undefined,
