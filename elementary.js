@@ -32,7 +32,7 @@ function divide(a, b) {
         a = -a
         b = -b
     }
-    while(a!==0) {
+    while(a>=b) {
         a = a - b
         res = res +1
     }
