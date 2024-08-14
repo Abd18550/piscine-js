@@ -9,9 +9,10 @@ function multiply(a, b) {
     return res;
     }else{
         while(b<0) {
-            res = res + a
+            res = res - a
             b = b + 1
         }
+        return res;
     }
 }
 
