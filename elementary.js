@@ -1,56 +1,53 @@
 function multiply(a, b) {
-    if ((a===0) || (b===0)) return 0;
-    let res = 0
-    if (b > 0) {
-    while(b>0) {
-        res = res + a
-        b = b - 1
+    if (a === 0 || b === 0) return 0;
+
+    let res = 0;
+    const positive = b > 0;
+
+    // Make b positive for calculation
+    b = Math.abs(b);
+
+    while (b > 0) {
+        res += a;
+        b--;
     }
-    return res;
-    }else{
-        while(b<0) {
-            res = res - a
-            b = b + 1
-        }
-        return res;
-    }
+
+    // If b was originally negative, negate the result
+    return positive ? res : -res;
 }
 
 function divide(a, b) {
-    let res = 0
-    let found = false
-    if ((a<0) && (b>0))  {
-        found = true
-        a = -a
+    if (b === 0) {
+        throw new Error("Cannot divide by zero");
     }
-    if ((b<0) && (a>0)) {
-        found = true
-        b = -b
+
+    let res = 0;
+    const negativeResult = (a < 0) !== (b < 0);
+
+    a = Math.abs(a);
+    b = Math.abs(b);
+
+    while (a >= b) {
+        a -= b;
+        res++;
     }
-    if ((a<0) && (b<0)) {
-        found = false
-        a = -a
-        b = -b
-    }
-    while(a>=b) {
-        a = a - b
-        res = res +1
-    }
-    if (found===true){
-        res = 0 - res
-    }
-    return res;
+
+    return negativeResult ? -res : res;
 }
 
 function modulo(a, b) {
-   while(a >= b) {
-    a = a - b
-   }
-   return a;
+    if (b === 0) {
+        throw new Error("Cannot perform modulo operation with zero");
+    }
+
+    const negativeResult = a < 0;
+
+    a = Math.abs(a);
+    b = Math.abs(b);
+
+    while (a >= b) {
+        a -= b;
+    }
+
+    return negativeResult ? -a : a;
 }
-// console.log(multiply(122, 14))
-// console.log(multiply(122, -14))
-// console.log(divide(12, 3))
-// console.log(divide(12, -3))
-// console.log(divide(-12, 3))
-// console.log(divide(-12, -3))
