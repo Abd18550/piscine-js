@@ -1,8 +1,9 @@
 function repeat(str, num) {
-    const count = 0
+    const count = 0;
+    let res = '';
     while (count < num) {
-        String(str) = String(str) + String(str)
+        res += str
         count = count + 1
     }
-    return str
+    return res
 }
