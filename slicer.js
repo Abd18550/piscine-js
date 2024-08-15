@@ -1,5 +1,8 @@
 function slice(arr, fromindex, toindex = (arr.length-1)) {
     let res;
+    if (fromindex < 0) {
+        fromindex = (arr.length - fromindex)
+    }
     if ((typeof arr) === "string"){
          res = ""
     for (let i = fromindex; i <= toindex; i++) {
