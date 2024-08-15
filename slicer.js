@@ -1,7 +1,7 @@
 function slice(arr, fromindex, toindex = (arr.length-1)) {
     let res;
     if (fromindex < 0) {
-        fromindex = (arr.length - fromindex)
+        fromindex = (arr.length + fromindex)
     }
     if ((typeof arr) === "string"){
          res = ""
