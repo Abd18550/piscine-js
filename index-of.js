@@ -1,5 +1,9 @@
 function indexOf(arr, str) {
-    return arr.indexOf(str);
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i]===str) {
+            return i;
+        }
+    }
 }
 
 function lastIndexOf(arr, str) {
