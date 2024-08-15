@@ -1,6 +1,6 @@
 function cutFirst(str) {
-    if (str.length < 2) {
-        return res;
+    if (str.length <= 2) {
+        return "";
     }
     if (str.length === 2) {
         return "";
