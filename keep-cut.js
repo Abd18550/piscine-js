@@ -11,7 +11,7 @@ function cutFirst(str) {
 
 function cutLast(str) {
     if (str.length <= 2) {
-        return "";
+        return '';
     }
     let res = ""
     for (let i = 0; i < str.length-2; i++) {
@@ -21,11 +21,8 @@ function cutLast(str) {
 }
 
 function cutFirstLast(str) {
-    if (str.length < 4) {
-        return str;
-    }
-    if (str.length === 4) {
-        return "";
+    if (str.length <= 4) {
+        return '';
     }
     let res = ""
     for (let i = 2; i < str.length-2; i++) {
