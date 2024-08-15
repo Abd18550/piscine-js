@@ -3,6 +3,9 @@ function slice(arr, fromindex, toindex = (arr.length)) {
     if (fromindex < 0) {
         fromindex = (arr.length + fromindex)
     }
+    if (toindex < 0) {
+        toindex = (arr.length + toindex)
+    }
     if ((typeof arr) === "string"){
          res = ""
     for (let i = fromindex; i < toindex; i++) {
