@@ -1,9 +1,6 @@
 function cutFirst(str) {
     if (str.length <= 2) {
-        return "";
-    }
-    if (str.length === 2) {
-        return "";
+        return '';
     }
     let res = ""
     for (let i = 2; i < str.length; i++) {
@@ -13,10 +10,7 @@ function cutFirst(str) {
 }
 
 function cutLast(str) {
-    if (str.length < 2) {
-        return res;
-    }
-    if (str.length === 2) {
+    if (str.length <= 2) {
         return "";
     }
     let res = ""
