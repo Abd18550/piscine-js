@@ -9,7 +9,7 @@ function split(str, separator) {
         for (let i = 0; i < str.length; i++) {
             resarr.push(str[i])
         }
-        return result;
+        return resarr;
     }
     for (let i = 0; i < str.length; i++) {
         if (str.slice(i, i + separator.length) === separator) {
@@ -34,5 +34,5 @@ function join(arr, separator) {
     }
     return result;
   }
-//   let strs = "abd-  is the- best- "
-//   console.log(split(strs, "- "))
+  let strs = "abd-  is the- best- "
+  console.log(split('Riad', ''))
