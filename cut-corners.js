@@ -58,7 +58,7 @@ function floor(num) {
     }
     return res
 }
-function ceil(num) {
+function trunc(num) {
     let isnegative = false
     let res = 0
     if (num < 0)  {
@@ -72,7 +72,7 @@ function ceil(num) {
         }
     }
     if (isnegative) {
-        return -(res-1);
+        return -(res);
     }
     return res
 }
