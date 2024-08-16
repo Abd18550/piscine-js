@@ -7,7 +7,7 @@ function sums(n) {
     function findPartitions(target, max, currentPartition, result) {
         // Base case: if target is 0, add the current partition to the result
         if (target === 0) {
-            // Exclude single-element partitions that equal to n
+            // Exclude single-element partitions that are equal to n
             if (currentPartition.length > 1) {
                 result.push(currentPartition);
             }
@@ -21,10 +21,13 @@ function sums(n) {
     }
 
     const result = [];
-    findPartitions(n, n - 1, [], result);
+    findPartitions(n, n, [], result);
+
+    // Sort each partition in non-decreasing order
+    const sortedPartitions = result.map(partition => partition.sort((a, b) => a - b));
 
     // Sort partitions in ascending order
-    result.sort((a, b) => {
+    sortedPartitions.sort((a, b) => {
         for (let i = 0; i < Math.min(a.length, b.length); i++) {
             if (a[i] !== b[i]) {
                 return a[i] - b[i];
@@ -33,7 +36,7 @@ function sums(n) {
         return a.length - b.length;
     });
 
-    return result;
+    return sortedPartitions;
 }
 
 // Testing the function
