@@ -7,7 +7,7 @@ function split(str, separator) {
     }
     if (separator === '') {
         for (let i = 0; i < str.length; i++) {
-            result = result + str[i]
+            resarr.push(str[i])
         }
         return result;
     }
