@@ -1,6 +1,7 @@
 function round(num) {
     let isnegative = false
     let res = 0
+    if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
         num = -num
@@ -24,12 +25,13 @@ function round(num) {
 function ceil(num) {
     let isnegative = false
     let res = 0
+    if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
         num = -num
     }
     for (let i = 0; i <= (num+1); i++) {
-        if (i >= num) {
+        if (i > num) {
             res = i
             break
         }
@@ -43,6 +45,7 @@ function ceil(num) {
 function floor(num) {
     let isnegative = false
     let res = 0
+    if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
         num = -num
@@ -61,6 +64,7 @@ function floor(num) {
 function trunc(num) {
     let isnegative = false
     let res = 0
+    if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
         num = -num
