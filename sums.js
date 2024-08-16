@@ -7,9 +7,7 @@ function sums(n) {
     function findPartitions(target, max, currentPartition, result) {
         // Base case: if target is 0, add the current partition to the result
         if (target === 0) {
-            if (currentPartition.length > 1) { // Exclude single-element partitions
-                result.push(currentPartition);
-            }
+            result.push(currentPartition);
             return;
         }
 
@@ -21,11 +19,9 @@ function sums(n) {
 
     const result = [];
     findPartitions(n, n - 1, [], result); // Start with n - 1 to exclude the full number as a partition
+
+    // No need to sort individual partitions since they are built in non-increasing order
     return result;
 }
 
-// Testing the function
-console.log(sums(4)); // Output: [ [ 3, 1 ], [ 2, 2 ], [ 2, 1, 1 ], [ 1, 1, 1, 1 ] ]
-console.log(sums(5)); // Output: [ [ 4, 1 ], [ 3, 2 ], [ 3, 1, 1 ], [ 2, 2, 1 ], [ 2, 1, 1, 1 ], [ 1, 1, 1, 1, 1 ] ]
-console.log(sums(0)); // Output: []
-console.log(sums(1)); // Output: []
+
