@@ -33,6 +33,7 @@ function round(num) {
 function ceil(num) {
     let isnegative = false
     let res = 0
+    let isHuge = false
     if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
@@ -60,6 +61,7 @@ function ceil(num) {
 function floor(num) {
     let isnegative = false
     let res = 0
+    let isHuge = false
     if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
@@ -86,6 +88,7 @@ function floor(num) {
 function trunc(num) {
     let isnegative = false
     let res = 0
+    let isHuge = false
     if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
