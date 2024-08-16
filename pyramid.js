@@ -1,14 +1,15 @@
 function triangle(char, num) {
     let result = '';
-    let spaces = num-1
-    let strspaces = ""
-    for (let i = 1; i <= num+spaces; i=i+2) {
-        for (let j = 1; j <= spaces; j++) {
-            strspaces = strspaces + " "
-        }
-        let line = strspaces + char.repeat(i) + strspaces
-        result = result +  line + '\n';
-        spaces = spaces - 1
+    let spaces = num - 1;
+
+    for (let i = 1; i <= num; i++) {
+        let strspaces = " ".repeat(spaces);
+        let chars = char.repeat(2 * i - 1);
+        let line = strspaces + chars + strspaces;
+        result += line + '\n';
+        spaces -= 1;
     }
-    return result.trim(); 
-  }
+    return result.trim();
+}
+
+console.log(triangle('a', 5));
