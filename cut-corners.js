@@ -1,10 +1,15 @@
 function round(num) {
     let isnegative = false
     let res = 0
+    let isHuge = false
     if (num == 0) return 0;
     if (num < 0)  {
         isnegative = true
         num = -num
+    }
+    if (num > 4294967295) {
+        isHuge = true
+        num = num - 4294967295
     }
     for (let i = 0; i <= (num+1); i++) {
         if (i > num) {
@@ -15,6 +20,9 @@ function round(num) {
             }
             break
         }
+    }
+    if (isHuge) {
+        res = res + 4294967295
     }
     if (isnegative) {
         return (-res);
@@ -30,11 +38,18 @@ function ceil(num) {
         isnegative = true
         num = -num
     }
+    if (num > 4294967295) {
+        isHuge = true
+        num = num - 4294967295
+    }
     for (let i = 0; i <= (num+1); i++) {
         if (i > num) {
             res = i
             break
         }
+    }
+    if (isHuge) {
+        res = res + 4294967295
     }
     if (isnegative) {
         return -(res-1);
@@ -50,11 +65,18 @@ function floor(num) {
         isnegative = true
         num = -num
     }
+    if (num > 4294967295) {
+        isHuge = true
+        num = num - 4294967295
+    }
     for (let i = 0; i <= (num+1); i++) {
         if (i > num) {
             res = i - 1 
             break
         }
+    }
+    if (isHuge) {
+        res = res + 4294967295
     }
     if (isnegative) {
         return -(res+1);
@@ -69,11 +91,18 @@ function trunc(num) {
         isnegative = true
         num = -num
     }
+    if (num > 4294967295) {
+        isHuge = true
+        num = num - 4294967295
+    }
     for (let i = 0; i <= (num+1); i++) {
         if (i > num) {
             res = i - 1
             break
         }
+    }
+    if (isHuge) {
+        res = res + 4294967295
     }
     if (isnegative) {
         return -(res);
