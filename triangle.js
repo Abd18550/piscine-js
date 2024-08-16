@@ -5,3 +5,5 @@ function triangle(char, num) {
     }
     return result.trim(); 
   }
+
+  
