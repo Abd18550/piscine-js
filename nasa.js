@@ -10,6 +10,9 @@ function nasa(num) {
         }else{
             res = res + String(i)
         }
+        if (i !== num) {
+            res = res + " "
+        }
     }
     return res;
 }
