@@ -29,7 +29,7 @@ function ceil(num) {
         num = -num
     }
     for (let i = 0; i <= (num+1); i++) {
-        if (i > num) {
+        if (i >= num) {
             res = i
             break
         }
@@ -76,3 +76,8 @@ function trunc(num) {
     }
     return res
 }
+// const nums = [4, -3, 3, -2, 0]
+// console.log(nums.map(round))
+// console.log(nums.map(floor))
+// console.log(nums.map(trunc))
+// console.log(nums.map(ceil))
