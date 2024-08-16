@@ -1,15 +1,9 @@
-function triangle(char, num) {
+function pyramid(char, num) {
     let result = '';
-    let spaces = num - 1;
-
-    for (let i = 1; i <= num; i++) {
-        let strspaces = " ".repeat(spaces);
-        let chars = char.repeat(2 * i - 1);
-        let line = strspaces + chars + strspaces;
-        result += line + '\n';
-        spaces -= 1;
+    for (let i = 0; i < num; i++) {
+        let spaces = ' '.repeat(num - i - 1);
+        let chars = char.repeat(2 * i + 1);
+        result += spaces + chars + spaces + '\n';
     }
-    return result.trim();
+    return result.trimEnd();
 }
-
-console.log(triangle('a', 5));
