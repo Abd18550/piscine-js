@@ -7,7 +7,7 @@ function round(num) {
         isnegative = true
         num = -num
     }
-    if (num > 4294967295) {
+    if (num >= 4294967295) {
         isHuge = true
         num = num - 4294967295
     }
@@ -39,7 +39,7 @@ function ceil(num) {
         isnegative = true
         num = -num
     }
-    if (num > 4294967295) {
+    if (num >= 4294967295) {
         isHuge = true
         num = num - 4294967295
     }
@@ -67,7 +67,7 @@ function floor(num) {
         isnegative = true
         num = -num
     }
-    if (num > 4294967295) {
+    if (num >= 4294967295) {
         isHuge = true
         num = num - 4294967295
     }
@@ -94,7 +94,7 @@ function trunc(num) {
         isnegative = true
         num = -num
     }
-    if (num > 4294967295) {
+    if (num >= 4294967295) {
         isHuge = true
         num = num - 4294967295
     }
