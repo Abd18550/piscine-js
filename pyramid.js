@@ -7,3 +7,4 @@ function pyramid(char, num) {
     }
     return result.trimEnd();
 }
+
