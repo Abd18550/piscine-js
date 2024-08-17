@@ -9,7 +9,8 @@ function greedyQuery(dataSet) {
 }
 
 function notSoGreedy(dataSet) {
-    const urlRegex = /https?:\/\/[^\s?]+\?([^=&\s]+=[^&\s]*&){1,2}([^=&\s]+=[^&\s]*)/g;
+    const urlRegex = /https?:\/\/[^\s?]+\?([^=&\s]+=[^&\s]*&){1,3}([^=&\s]+=[^&\s]*)\b(?!&)/g;
     return dataSet.match(urlRegex) || [];
 }
+
 
