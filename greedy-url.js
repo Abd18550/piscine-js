@@ -1,16 +1,23 @@
+
 function getURL(dataSet) {
     const urlRegex = /https?:\/\/[^\s]+/g;
     return dataSet.match(urlRegex) || [];
 }
-
 function greedyQuery(dataSet) {
-    const urlRegex = /https?:\/\/[^\s?]+\?[^?\s]*(?:&[^?\s]*){2,}/g;
-    return dataSet.match(urlRegex) || [];
+    const urls = getURL(dataSet);
+    return urls.filter(url => {
+        const queryParams = url.split('?')[1];
+        if (!queryParams) return false;
+        const paramCount = queryParams.split('&').length;
+        return paramCount >= 3;
+    });
 }
-
 function notSoGreedy(dataSet) {
-    const urlRegex = /https?:\/\/[^\s?]+\?([^=&\s]+=[^&\s]*&){1,3}([^=&\s]+=[^&\s]*)\b(?!&)/g;
-    return dataSet.match(urlRegex) || [];
+    const urls = getURL(dataSet);
+    return urls.filter(url => {
+        const queryParams = url.split('?')[1];
+        if (!queryParams) return false;
+        const paramCount = queryParams.split('&').length;
+        return paramCount >= 2 && paramCount <= 3;
+    });
 }
-
-
