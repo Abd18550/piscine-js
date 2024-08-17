@@ -1,4 +1,5 @@
 function ionOut(str) {
-    const reg = /\b\w*t(ion)\b/g;
-    return str.replace(reg, '');
-}
+    const regex = /\b\w*t(ion)\b/g;
+    const matches = str.match(regex) || [];
+    return matches.map(word => word.replace('ion', ''));
+  }
