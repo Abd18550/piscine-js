@@ -1,12 +1,17 @@
 function findIP(dataSet) {
     // Regular expression to match valid IP addresses with optional ports (only up to 4 digits)
-    const ipRegex = /(?<!\d)(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}(?::([1-9]\d{0,3}|0\d{1,3}))?\b/g;
+    const ipRegex = /\b(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}(:([1-9]\d{0,3}|0\d{1,3}))?\b/g;
 
     const results = [];
-    let match;
+    const matchedIPs = new Set();  // Use a Set to avoid duplicates
 
+    let match;
     while ((match = ipRegex.exec(dataSet)) !== null) {
-        results.push(match[0]);
+        const ip = match[0];
+        if (!matchedIPs.has(ip)) {
+            results.push(ip);
+            matchedIPs.add(ip);
+        }
     }
 
     return results;
