@@ -1,16 +1,15 @@
 function groupPrice(dataSet) {
     // Regular expression to match prices with various currency symbols
-    const priceRegex = /(\$|€|£|USD|[A-Z]{3})\d{1,3}(?:,\d{3})*(?:\.\d{2})?\b/g;
+    const priceRegex = /(\$|€|£|USD|[A-Z]{3})(\d{1,3}(?:,\d{3})*)(?:\.(\d{2}))?\b/g;
     const results = [];
     let match;
 
     while ((match = priceRegex.exec(dataSet)) !== null) {
-        // Match groups: [0] - Full match, [1] - Currency symbol, [2] - Integer part, [3] - Decimal part
-        const fullMatch = match[0];
-        const currency = match[1] || ''; // Currency symbol or code (if any)
-        const integerPart = fullMatch.replace(/[^0-9,]/g, '').replace(/,/, ''); // Extract integer part
-        const decimalPart = fullMatch.includes('.') ? fullMatch.split('.')[1] : '00'; // Extract decimal part
-        
+        const fullMatch = match[0];            // Full price match
+        const currency = match[1] || '';       // Currency symbol or code
+        const integerPart = match[2].replace(/,/g, ''); // Integer part, removing commas
+        const decimalPart = match[3] || '00';  // Decimal part, defaulting to '00' if not present
+
         // Construct breakdown array for this price
         const breakdown = [fullMatch, integerPart, decimalPart];
         results.push(breakdown);
