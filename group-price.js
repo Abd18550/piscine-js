@@ -1,6 +1,6 @@
 function groupPrice(dataSet) {
-    // Regular expression to match prices in the format: $1,234.56, $1234.56, $1234, $1.56, etc.
-    const priceRegex = /\b(\$|€|£)?(\d{1,3}(?:,\d{3})*|\d+)(\.\d{2})?\b/g;
+    // Regular expression to match prices, including currency symbols and optional thousands separators
+    const priceRegex = /(\$|€|£)?(\d{1,3}(?:,\d{3})*)(?:\.(\d{2}))?\b/g;
 
     // Array to hold the results
     const results = [];
@@ -8,14 +8,16 @@ function groupPrice(dataSet) {
     // Match prices in the dataSet
     let match;
     while ((match = priceRegex.exec(dataSet)) !== null) {
-        // Capture the full match and breakdown
-        const fullMatch = match[0]; // Entire matched price
+        // Construct the full price string
         const currency = match[1] || ''; // Currency symbol (if any)
-        const integerPart = match[2]; // Integer part of the price
-        const decimalPart = match[3] || ''; // Decimal part of the price (if any)
+        const integerPart = match[2].replace(/,/g, ''); // Integer part, removing commas
+        const decimalPart = match[3] || '00'; // Decimal part, defaulting to '00' if not present
+
+        // Construct the full price string with currency symbol
+        const fullMatch = currency + integerPart + (decimalPart ? `.${decimalPart}` : '');
 
         // Construct breakdown array for this price
-        const breakdown = [fullMatch, currency, integerPart, decimalPart];
+        const breakdown = [fullMatch, integerPart, decimalPart];
         results.push(breakdown);
     }
 
@@ -24,5 +26,5 @@ function groupPrice(dataSet) {
 }
 
 // Example usage
-const dataSet = "The prices are $1,234.56, €789.01, and £12.34. Some other prices: $1,000 and $9.99.";
+const dataSet = 'The price of the cereals is $4.00.';
 console.log(groupPrice(dataSet));
