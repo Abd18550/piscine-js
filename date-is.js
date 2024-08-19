@@ -36,6 +36,9 @@ function isFuture(date1) {
 }
 
 function isPast(date1) {
+    if (!isValid(date1)){
+        return false
+    }
     let date2 = new Date()
     console.log(date2)
     let res = date2 - date1
