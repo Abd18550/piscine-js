@@ -29,4 +29,4 @@ function timeTravel({
     date.setSeconds(second)
     return date
 }
-console.log(addWeek(new Date('0001-01-09')))
+console.log(addWeek(new Date('2048-01-11')))
