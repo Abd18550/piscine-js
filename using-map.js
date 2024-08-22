@@ -3,7 +3,7 @@ function citiesOnly(arr) {
 }
 
 function upperCasingStates(arr) {
-    return array.map(state => state.split(' ').map(word => word[0].toUpperCase() + word.slice(1)).join(' '));
+    return arr.map(state => state.split(' ').map(word => word[0].toUpperCase() + word.slice(1)).join(' '));
 }
 
 function fahrenheitToCelsius(arr) {
