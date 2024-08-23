@@ -9,7 +9,7 @@ function upperCasingStates(arr) {
 function fahrenheitToCelsius(arr) {
     return arr.map(temp => {
         let fer = parseInt(temp)
-        let cel = Math.floor((fahrenheit - 32) * 5 / 9)
+        let cel = Math.floor((fer - 32) * 5 / 9)
         return `${cel}°C`
 
     })
