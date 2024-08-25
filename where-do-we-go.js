@@ -1,4 +1,4 @@
-import { places } from "./where-do-we-go.data.js";
+import { places } from "./data.js";
 
 export const explore = () => {
   let p = sortPlaces(places);
