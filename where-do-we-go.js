@@ -17,17 +17,17 @@ export const explore = () => {
     setCurrentPlace(i);
 
     let lastPos = window.scrollY;
-    window.addEventListener("scroll", (e) => {
+    window.addEventListener("scroll", () => {
         let index = Math.round(window.scrollY / window.innerHeight);
         setCurrentPlace(index);
 
-        if (lastPos < scrollY) {
+        if (lastPos < window.scrollY) {
             document.querySelector(".direction").textContent = "S";
         } else {
             document.querySelector(".direction").textContent = "N";
         }
 
-        lastPos = scrollY;
+        lastPos = window.scrollY;
     });
 
     renderSections(p);
@@ -57,10 +57,11 @@ const createHeading = () => {
 
 const renderSections = (p) => {
     p.forEach((q) => {
-        document.body.innerHTML += `<section style="background: url('./images/${q.name
-            .split(",")[0]
-            .toLowerCase()
-            .replace(/[ ]/g, "-")}.jpg');"></section>`;
+        const imgUrl = `./images/${q.name.split(",")[0].toLowerCase().replace(/[ ]/g, "-")}.jpg`;
+        const placeholderUrl = './images/placeholder.jpg';
+        document.body.innerHTML += `
+            <section style="background: url('${imgUrl}'), url('${placeholderUrl}');"></section>
+        `;
     });
 };
 
@@ -68,8 +69,6 @@ const sortPlaces = (p) =>
     p.sort((a, b) => {
         let [lta] = DMS(a.coordinates);
         let [ltb] = DMS(b.coordinates);
-
-        console.log(lta, ltb);
 
         return ltb - lta;
     });
@@ -96,3 +95,5 @@ const DMShelper = (lat) => {
 
     return deg + min / 60 + sec / 60 / 60;
 };
+
+explore();
