@@ -1,26 +1,21 @@
 import { styles } from "./data.js";
 
 export function pimp() {
-  var btn = document.querySelector(".button");
+  const btn = document.querySelector(".button");
+  const currentClasses = [...btn.classList].filter(c => c !== "button");
+  const currentIndex = currentClasses.length;
 
-  if (
-    btn.classList.length <= styles.length - 1 &&
-    document.querySelector(".unpimp") === null
-  ) {
-    btn.classList.add(styles[btn.classList.length - 1]);
-  } else if (document.querySelector(".unpimp") === null) {
-    btn.classList.add(styles[btn.classList.length - 1]);
-    btn.classList.toggle("unpimp");
-  } else if (
-    btn.classList.length > 3 &&
-    document.querySelector(".unpimp") !== null
-  ) {
-    btn.classList.remove(styles[btn.classList.length - 3]);
-  } else if (
-    btn.classList.length === 3 &&
-    document.querySelector(".unpimp") !== null
-  ) {
-    btn.classList.remove(styles[btn.classList.length - 3]);
-    btn.classList.toggle("unpimp");
+  if (currentIndex < styles.length && !btn.classList.contains("unpimp")) {
+    // Adding classes
+    btn.classList.add(styles[currentIndex]);
+    if (currentIndex + 1 === styles.length) {
+      btn.classList.add("unpimp");
+    }
+  } else {
+    // Removing classes in LIFO order
+    btn.classList.remove(styles[currentIndex - 1]);
+    if (currentIndex === 1) {
+      btn.classList.remove("unpimp");
+    }
   }
 }
