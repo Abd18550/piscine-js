@@ -11,14 +11,17 @@ const getGuestNames = async (path) => {
     try {
         // Read the directory entries
         const files = await readdir(path);
+        console.log(`Files in directory: ${files}`); // Log files found
         
         // Create an array of promises to read each file
         const filePromises = files.map(async (file) => {
             const filePath = join(path, file);
             const content = await readFile(filePath, 'utf-8');
+            console.log(`Contents of "${file}": ${content}`); // Log file contents
+            
             try {
                 const guestData = JSON.parse(content); // Parse the JSON content
-                return `${guestData.firstName} ${guestData.lastName}`; // Assuming the JSON has these properties
+                return `${guestData.firstName} ${guestData.lastName}`; // Return formatted name
             } catch (parseError) {
                 console.error(`Error parsing JSON from file "${file}": ${parseError.message}`);
                 return null; // Return null for invalid files
