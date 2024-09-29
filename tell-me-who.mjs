@@ -1,0 +1,56 @@
+// tell-me-who.mjs
+
+import { readdir, readFile } from 'fs/promises';
+import { join } from 'path';
+
+// Get the directory path from the command line arguments
+const dirPath = process.argv[2];
+
+// Function to read guest names from files in the directory
+const getGuestNames = async (path) => {
+    try {
+        // Read the directory entries
+        const files = await readdir(path);
+        
+        // Create an array of promises to read each file
+        const filePromises = files.map(async (file) => {
+            const filePath = join(path, file);
+            const content = await readFile(filePath, 'utf-8');
+            return content.trim(); // Assuming each file contains one guest name
+        });
+
+        // Resolve all promises to get the guest names
+        const guests = await Promise.all(filePromises);
+        return guests;
+    } catch (error) {
+        console.error(`Error reading directory "${path}":`, error.message);
+        process.exit(1); // Exit with an error code
+    }
+};
+
+// Function to format and print guest names
+const printGuestNames = (guests) => {
+    // Sort the names in ascending order
+    guests.sort((a, b) => a.localeCompare(b));
+    
+    // Print the formatted names
+    guests.forEach((guest, index) => {
+        const [lastname, ...firstnameParts] = guest.split(' ');
+        const firstname = firstnameParts.join(' ');
+        console.log(`${index + 1}. ${lastname} ${firstname}`);
+    });
+};
+
+// Main function to execute the script
+const main = async () => {
+    if (!dirPath) {
+        console.error('Please provide a directory path as an argument.');
+        process.exit(1);
+    }
+    
+    const guests = await getGuestNames(dirPath);
+    printGuestNames(guests);
+};
+
+// Call the main function to run the script
+main();
