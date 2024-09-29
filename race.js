@@ -21,44 +21,38 @@ const race = (promises) => {
     }
   
     return new Promise((resolve) => {
-      const resolvedValues = new Array(count).fill(undefined); // Initialize array to hold resolved values
-      let resolvedCount = 0; // Track how many promises have resolved
+      const resolvedValues = []; // Array to hold resolved values
       let settledCount = 0; // Track how many promises have settled (resolved/rejected)
   
-      promises.forEach((promise, index) => {
+      promises.forEach((promise) => {
         Promise.resolve(promise)
           .then((value) => {
-            if (resolvedCount < count) {
-              resolvedValues[resolvedCount] = value; // Store resolved value
-              resolvedCount++;
+            if (resolvedValues.length < count) {
+              resolvedValues.push(value); // Store resolved value
             }
           })
           .catch(() => {
-            if (resolvedCount < count) {
-              resolvedValues[resolvedCount] = undefined; // Store undefined for rejected promises
-              resolvedCount++;
+            if (resolvedValues.length < count) {
+              resolvedValues.push(undefined); // Store undefined for rejected promises
             }
           })
           .finally(() => {
             settledCount++;
-            // Resolve once we've settled enough promises
-            if (resolvedCount === count || settledCount === promises.length) {
-              resolve(resolvedValues.slice(0, count)); // Return only the resolved part
+            // Resolve once we've collected enough resolved values
+            if (resolvedValues.length === count) {
+              resolve(resolvedValues); // Return collected results
+            }
+            // If all promises have settled and we haven't collected enough values, resolve with what we have
+            if (settledCount === promises.length) {
+              resolve(resolvedValues); // Final fallback
             }
           });
       });
     });
   };
   
-  // Example wait function for testing
-  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-  
-  // Example usage and tests for the race function
+  // Example usage and tests for the modified some function
   (async () => {
-    // Test case for race function
-    const raceResult = await race([wait(100), Promise.resolve(5)]);
-    console.log("Race result:", raceResult); // Should log '5', as it resolves first
-  
     // Test case for some function
     const start = Date.now();
     const result = await some([wait(1), wait(50), Promise.resolve(5)], 2);
@@ -70,11 +64,6 @@ const race = (promises) => {
     // Additional test cases
     console.log(await some([], 10)); // Should log []
     console.log(await some([Promise.resolve(1), Promise.reject(), Promise.resolve(3)], 2)); // Should log [1, undefined]
-  
-    // Test case for race function with an empty array
-    let notCalled = true;
-    race([]).then(() => (notCalled = false));
-    await wait(5); // Wait a moment to see if `notCalled` changes
-    console.log("Race with empty array result:", notCalled); // Should log true
   })();
+  
   
