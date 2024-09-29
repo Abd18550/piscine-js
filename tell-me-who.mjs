@@ -16,13 +16,18 @@ const getGuestNames = async (path) => {
         const filePromises = files.map(async (file) => {
             const filePath = join(path, file);
             const content = await readFile(filePath, 'utf-8');
-            const guestData = JSON.parse(content); // Parse the JSON content
-            return `${guestData.firstName} ${guestData.lastName}`; // Assuming the JSON has these properties
+            try {
+                const guestData = JSON.parse(content); // Parse the JSON content
+                return `${guestData.firstName} ${guestData.lastName}`; // Assuming the JSON has these properties
+            } catch (parseError) {
+                console.error(`Error parsing JSON from file "${file}": ${parseError.message}`);
+                return null; // Return null for invalid files
+            }
         });
 
         // Resolve all promises to get the guest names
         const guests = await Promise.all(filePromises);
-        return guests;
+        return guests.filter(Boolean); // Filter out any null values
     } catch (error) {
         console.error(`Error reading directory "${path}":`, error.message);
         process.exit(1); // Exit with an error code
