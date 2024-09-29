@@ -21,29 +21,29 @@ const race = (promises) => {
     }
   
     return new Promise((resolve) => {
-      const resolvedValues = new Array(promises.length).fill(undefined); // Initialize array to hold resolved values
+      const resolvedValues = new Array(count).fill(undefined); // Initialize array to hold resolved values
       let resolvedCount = 0; // Track how many promises have resolved
-      let rejectedCount = 0; // Track how many promises have rejected
+      let settledCount = 0; // Track how many promises have settled (resolved/rejected)
   
       promises.forEach((promise, index) => {
         Promise.resolve(promise)
           .then((value) => {
-            // Only add to resolved values if we haven't met the count
             if (resolvedCount < count) {
-              resolvedValues[index] = value; // Store the resolved value at the original index
+              resolvedValues[resolvedCount] = value; // Store resolved value
               resolvedCount++;
-              // Resolve once we have the required count of results
-              if (resolvedCount === count) {
-                resolve(resolvedValues.slice(0, count)); // Return only the resolved part
-              }
             }
           })
           .catch(() => {
-            rejectedCount++;
-            // If we have rejected promises and haven't reached the count yet,
-            // we need to check if we've hit the maximum count of resolved values
-            if (resolvedCount + rejectedCount === promises.length && resolvedCount < count) {
-              resolve(resolvedValues.slice(0, count)); // Resolve with the current values
+            if (resolvedCount < count) {
+              resolvedValues[resolvedCount] = undefined; // Store undefined for rejected promises
+              resolvedCount++;
+            }
+          })
+          .finally(() => {
+            settledCount++;
+            // Resolve once we've settled enough promises
+            if (resolvedCount === count || settledCount === promises.length) {
+              resolve(resolvedValues.slice(0, count)); // Return only the resolved part
             }
           });
       });
