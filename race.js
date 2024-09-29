@@ -46,11 +46,11 @@ const some = (promises, count) => {
           settledCount++;
           // Resolve once we have enough resolved values
           if (resolvedCount === count) {
-            resolve(resolvedValues.filter((_, i) => resolvedValues[i] !== undefined).slice(0, count)); // Only return the first 'count' resolved values
+            resolve(resolvedValues.slice(0, count)); // Return collected results with order preserved
           }
           // Resolve with what we have if all promises settle but haven't resolved enough
           if (settledCount === promises.length) {
-            resolve(resolvedValues.filter((_, i) => resolvedValues[i] !== undefined).slice(0, count));
+            resolve(resolvedValues.slice(0, count)); // Final fallback
           }
         });
     });
