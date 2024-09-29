@@ -16,7 +16,8 @@ const getGuestNames = async (path) => {
         const filePromises = files.map(async (file) => {
             const filePath = join(path, file);
             const content = await readFile(filePath, 'utf-8');
-            return content.trim(); // Assuming each file contains one guest name
+            const guestData = JSON.parse(content); // Parse the JSON content
+            return `${guestData.firstName} ${guestData.lastName}`; // Assuming the JSON has these properties
         });
 
         // Resolve all promises to get the guest names
@@ -35,8 +36,7 @@ const printGuestNames = (guests) => {
     
     // Print the formatted names
     guests.forEach((guest, index) => {
-        const [lastname, ...firstnameParts] = guest.split(' ');
-        const firstname = firstnameParts.join(' ');
+        const [firstname, lastname] = guest.split(' ');
         console.log(`${index + 1}. ${lastname} ${firstname}`);
     });
 };
