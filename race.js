@@ -23,6 +23,7 @@ const race = (promises) => {
     return new Promise((resolve) => {
       const resolvedValues = new Array(promises.length).fill(undefined); // Initialize array to hold resolved values
       let resolvedCount = 0; // Track how many promises have resolved
+      let rejectedCount = 0; // Track how many promises have rejected
   
       promises.forEach((promise, index) => {
         Promise.resolve(promise)
@@ -38,14 +39,11 @@ const race = (promises) => {
             }
           })
           .catch(() => {
-            // Handle rejected promises as undefined
-            if (resolvedCount < count) {
-              resolvedValues[index] = undefined; // Store undefined for rejected promises at the original index
-              resolvedCount++;
-              // Resolve once we have the required count of results
-              if (resolvedCount === count) {
-                resolve(resolvedValues.slice(0, count)); // Return only the resolved part
-              }
+            rejectedCount++;
+            // If we have rejected promises and haven't reached the count yet,
+            // we need to check if we've hit the maximum count of resolved values
+            if (resolvedCount + rejectedCount === promises.length && resolvedCount < count) {
+              resolve(resolvedValues.slice(0, count)); // Resolve with the current values
             }
           });
       });
