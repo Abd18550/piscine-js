@@ -1,57 +1,27 @@
-// Regular debounce implementation
-const debounce = (fn, time) => {
-    let timeOut;
-    return function () {
-      const func = () => {
-        fn.apply(this, arguments);
-      };
-      clearTimeout(timeOut);
-      timeOut = setTimeout(func, time);
+const debounce = (fn, wait) => {
+    let timeout;
+    return function (...args) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => fn.apply(this, args), wait);
     };
   };
-  
-  // Enhanced debounce with options for leading and trailing execution
-  const opDebounce = (func, delay, options) => {
-    if (options == undefined) return debounce(func, delay);
-    
-    const leading = options.leading ? true : false;
-  
-    return (...args) => {
-      let timeout = null;
-      let cooldown = false;
-  
-      const debouncedFunction = () => {
-        if (leading) {
-          // Handle the leading edge
-          if (!cooldown) {
-            // If not in cooldown, execute the function immediately
-            func(...args);
-            cooldown = true;
-            // Set the cooldown period for `delay` milliseconds
-            timeout = setTimeout(() => {
-              cooldown = false;
-            }, delay);
-          }
-        } else {
-          // Handle the trailing edge (default debounce behavior)
-          if (timeout !== null) clearTimeout(timeout);
-          timeout = setTimeout(() => {
-            func(...args);
-          }, delay);
+  const opDebounce = (func, delay, options = {}) => {
+    let timeout = null;
+    let lastCall = null;
+    return function (...args) {
+      const now = Date.now();
+      const invokeImmediately = options.leading && !timeout;
+      const later = () => {
+        timeout = null;
+        if (!options.leading || (options.leading && lastCall !== now)) {
+          func.apply(this, args);
         }
       };
-  
-      debouncedFunction();
+      clearTimeout(timeout);
+      timeout = setTimeout(later, delay);
+      if (invokeImmediately) {
+        func.apply(this, args);
+      }
+      lastCall = now;
     };
   };
-  
-  // Example usage
-  const add = (x) => console.log('Called with:', x);
-  
-  const run = async (debouncedFunc, { delay, count }) => {
-    for (let i = 0; i < count; i++) {
-      debouncedFunc(i);
-      await new Promise((resolve) => setTimeout(resolve, delay));
-    }
-  };
- 
