@@ -17,25 +17,33 @@ const race = (promises) => {
     }
   
     return new Promise((resolve, reject) => {
-      const resolvedValues = [];
+      const resolvedValues = Array(promises.length).fill(undefined);  // Preserve order with placeholders
       let totalResolved = 0;
-      let totalPromises = 0;
   
-      promises.forEach((promise) => {
+      promises.forEach((promise, index) => {
         Promise.resolve(promise)
           .then((value) => {
-            resolvedValues.push(value);
-            totalResolved++;
-            if (totalResolved === count) {
-              resolve(resolvedValues);  // Resolve when we get `count` resolved promises
+            if (totalResolved < count) {
+              resolvedValues[index] = value;  // Preserve order
+              totalResolved++;
+  
+              if (totalResolved === count) {
+                // Filter the first `count` resolved values and resolve
+                resolve(resolvedValues.filter((val) => val !== undefined).slice(0, count));
+              }
             }
           })
           .catch(() => {
-            totalPromises++;
-            if (totalPromises + totalResolved === promises.length && totalResolved < count) {
-              resolve(resolvedValues);  // Resolve with whatever we have if all are processed
+            if (totalResolved < count) {
+              totalResolved++;
+  
+              if (totalResolved === count) {
+                // Filter the first `count` resolved values and resolve
+                resolve(resolvedValues.filter((val) => val !== undefined).slice(0, count));
+              }
             }
           });
       });
     });
   };
+  
