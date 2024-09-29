@@ -17,33 +17,53 @@ const race = (promises) => {
     }
   
     return new Promise((resolve, reject) => {
-      const resolvedValues = Array(promises.length).fill(undefined);  // Preserve order with placeholders
-      let totalResolved = 0;
+      const resolvedValues = [];  // Store resolved values in the order they resolve
+      let resolvedCount = 0;      // Track how many promises have resolved
   
-      promises.forEach((promise, index) => {
+      promises.forEach((promise) => {
         Promise.resolve(promise)
           .then((value) => {
-            if (totalResolved < count) {
-              resolvedValues[index] = value;  // Preserve order
-              totalResolved++;
-  
-              if (totalResolved === count) {
-                // Filter the first `count` resolved values and resolve
-                resolve(resolvedValues.filter((val) => val !== undefined).slice(0, count));
+            if (resolvedCount < count) {
+              resolvedValues.push(value);  // Push resolved value
+              resolvedCount++;
+              if (resolvedCount === count) {
+                resolve(resolvedValues);  // Resolve as soon as we have `count` results
               }
             }
           })
           .catch(() => {
-            if (totalResolved < count) {
-              totalResolved++;
-  
-              if (totalResolved === count) {
-                // Filter the first `count` resolved values and resolve
-                resolve(resolvedValues.filter((val) => val !== undefined).slice(0, count));
+            if (resolvedCount < count) {
+              resolvedValues.push(undefined); // Handle rejected promises as undefined
+              resolvedCount++;
+              if (resolvedCount === count) {
+                resolve(resolvedValues);  // Resolve when the required number of results is reached
               }
             }
           });
       });
     });
   };
+  
+  // Example wait function for testing
+  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  
+  // Example promises for testing
+  const p1 = wait(1);
+  const p2 = wait(50);
+  const p3 = Promise.resolve(5);
+  
+  // Testing race function
+  race([p1, p2, p3]).then(console.log); // Should log '5', as it resolves first
+  
+  // Testing some function with the test case
+  const start = Date.now();
+  some([p1, p2, p3], 2).then(result => {
+    if (Date.now() - start > 5) {
+      throw new Error("That's too long!");
+    }
+    console.log(result);  // Should log [undefined, 5] in the correct order
+  });
+  
+  // Test case: empty array returns an empty array
+  some([], 10).then(result => console.log(result)); // Should log []
   
