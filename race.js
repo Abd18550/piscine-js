@@ -24,30 +24,33 @@ const some = (promises, count) => {
   }
 
   return new Promise((resolve) => {
-    const resolvedValues = []; // Array to hold resolved values
-    let settledCount = 0; // Track how many promises have settled (resolved/rejected)
+    const resolvedValues = new Array(promises.length).fill(undefined); // Preserve order of results
+    let settledCount = 0; // Track how many promises have settled
+    let resolvedCount = 0; // Track how many values we've resolved
 
-    promises.forEach((promise) => {
+    promises.forEach((promise, index) => {
       Promise.resolve(promise)
         .then((value) => {
-          if (resolvedValues.length < count) {
-            resolvedValues.push(value); // Store resolved value
+          if (resolvedCount < count) {
+            resolvedValues[index] = value; // Store value at the correct index
+            resolvedCount++; // Increment resolved count
           }
         })
         .catch(() => {
-          if (resolvedValues.length < count) {
-            resolvedValues.push(undefined); // Store undefined for rejected promises
+          if (resolvedCount < count) {
+            resolvedValues[index] = undefined; // Store undefined for rejected promise
+            resolvedCount++; // Increment resolved count
           }
         })
         .finally(() => {
           settledCount++;
-          // Resolve once we've collected enough resolved values
-          if (resolvedValues.length === count) {
-            resolve(resolvedValues); // Return collected results
+          // Resolve once we have enough resolved values
+          if (resolvedCount === count) {
+            resolve(resolvedValues.filter((_, i) => resolvedValues[i] !== undefined).slice(0, count)); // Only return the first 'count' resolved values
           }
-          // If all promises have settled and we haven't collected enough values, resolve with what we have
+          // Resolve with what we have if all promises settle but haven't resolved enough
           if (settledCount === promises.length) {
-            resolve(resolvedValues); // Final fallback
+            resolve(resolvedValues.filter((_, i) => resolvedValues[i] !== undefined).slice(0, count));
           }
         });
     });
