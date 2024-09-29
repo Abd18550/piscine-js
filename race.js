@@ -1,4 +1,4 @@
-// 1. Implementing race function, similar to Promise.race
+// Implementing race function, similar to Promise.race
 const race = (promises) => {
     return new Promise((resolve, reject) => {
       promises.forEach(promise => {
@@ -9,7 +9,7 @@ const race = (promises) => {
     });
   };
   
-  // 2. Implementing some function
+  // Implementing some function
   const some = (promises, count) => {
     if (!promises.length || count === 0) {
       return Promise.resolve([]); // Return an empty array for empty input or count 0
@@ -22,20 +22,24 @@ const race = (promises) => {
       promises.forEach((promise, index) => {
         Promise.resolve(promise)
           .then((value) => {
+            // Only add to resolved values if we haven't met the count
             if (resolvedCount < count) {
-              resolvedValues[resolvedCount] = value; // Preserve the order of resolved values
+              resolvedValues[resolvedCount] = value; // Store the resolved value
               resolvedCount++;
+              // Resolve once we have the required count of results
               if (resolvedCount === count) {
-                resolve(resolvedValues); // Resolve once we have the required count
+                resolve(resolvedValues); 
               }
             }
           })
           .catch(() => {
+            // Handle rejected promises as undefined
             if (resolvedCount < count) {
-              resolvedValues[resolvedCount] = undefined; // Handle rejected promises as undefined
+              resolvedValues[resolvedCount] = undefined; // Store undefined for rejected promises
               resolvedCount++;
+              // Resolve once we have the required count of results
               if (resolvedCount === count) {
-                resolve(resolvedValues); // Resolve once we have the required count
+                resolve(resolvedValues);
               }
             }
           });
