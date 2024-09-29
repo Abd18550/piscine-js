@@ -13,7 +13,7 @@ const race = (promises) => {
   // 2. Implementing some function, which returns the first count resolved values
   const some = (promises, count) => {
     if (!promises.length || count === 0) {
-      return Promise.resolve(undefined);
+      return Promise.resolve([]);  // Return an empty array for empty input or count 0
     }
   
     return new Promise((resolve, reject) => {
@@ -39,4 +39,3 @@ const race = (promises) => {
       });
     });
   };
-  
