@@ -1,4 +1,3 @@
-// Import necessary modules
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 
@@ -28,7 +27,7 @@ const saveVIPList = async (jsonFilePath) => {
             .map((guest, index) => `${index + 1}. ${guest}`)
             .join('\n');
 
-        // Save the formatted guests to a file called vip.txt
+        // Ensure the file is created even if there are no VIP guests
         const vipFilePath = join(process.cwd(), 'vip.txt');
         await writeFile(vipFilePath, formattedGuests, 'utf8');
 
