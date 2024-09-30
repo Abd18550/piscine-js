@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
 
         req.on('end', async () => {
             try {
-                // Parse the incoming JSON body
+                // Try to parse the incoming JSON body
                 const guestData = JSON.parse(body);
 
                 // Construct the path for the guest's JSON file
@@ -31,13 +31,13 @@ const server = createServer(async (req, res) => {
                 res.writeHead(201, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify(guestData));
             } catch (err) {
-                // Handle any errors (including JSON parsing errors)
+                // If the body is not valid JSON, respond with 500 and an error message
                 res.writeHead(500, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ error: 'server failed' }));
             }
         });
     } else {
-        // If the request is not POST, respond with 404 (not found)
+        // If the request is not POST, respond with 404 (method not allowed)
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'method not allowed' }));
     }
