@@ -1,64 +1,43 @@
-// tell-me-who.mjs
-
-import { readdir, readFile } from 'fs/promises';
+// Import the necessary modules
+import { readdir } from 'fs/promises';
 import { join } from 'path';
 
-// Get the directory path from the command line arguments
-const dirPath = process.argv[2];
+// Function to extract and format the guest name from the filename
+const formatGuestName = (filename) => {
+    const [firstName, lastName] = filename.split('_');
+    return `${lastName} ${firstName}`;
+};
 
-// Function to read guest names from files in the directory
-const getGuestNames = async (path) => {
+// Main function to get guest names and print them
+const printGuestList = async (directoryPath) => {
     try {
-        // Read the directory entries
-        const files = await readdir(path);
-        console.log(`Files in directory: ${files}`); // Log files found
-        
-        // Create an array of promises to read each file
-        const filePromises = files.map(async (file) => {
-            const filePath = join(path, file);
-            const content = await readFile(filePath, 'utf-8');
-            console.log(`Contents of "${file}": ${content}`); // Log file contents
-            
-            try {
-                const guestData = JSON.parse(content); // Parse the JSON content
-                return `${guestData.firstName} ${guestData.lastName}`; // Return formatted name
-            } catch (parseError) {
-                console.error(`Error parsing JSON from file "${file}": ${parseError.message}`);
-                return null; // Return null for invalid files
-            }
+        // Read the files in the provided directory
+        const files = await readdir(directoryPath);
+
+        // Filter out any non-guest files if necessary (optional)
+        // You can add file extension filters here if filenames have extensions
+
+        // Format guest names and sort them alphabetically by last name
+        const guestNames = files
+            .map(file => formatGuestName(file.slice(0, file.indexOf('.')))) // Remove file extension
+            .sort();
+
+        // Print each guest in the required format
+        guestNames.forEach((guest, index) => {
+            console.log(`${index + 1}. ${guest}`);
         });
 
-        // Resolve all promises to get the guest names
-        const guests = await Promise.all(filePromises);
-        return guests.filter(Boolean); // Filter out any null values
-    } catch (error) {
-        console.error(`Error reading directory "${path}":`, error.message);
-        process.exit(1); // Exit with an error code
+    } catch (err) {
+        console.error('Error reading directory:', err.message);
     }
 };
 
-// Function to format and print guest names
-const printGuestNames = (guests) => {
-    // Sort the names in ascending order
-    guests.sort((a, b) => a.localeCompare(b));
-    
-    // Print the formatted names
-    guests.forEach((guest, index) => {
-        const [firstname, lastname] = guest.split(' ');
-        console.log(`${index + 1}. ${lastname} ${firstname}`);
-    });
-};
+// Get the directory path from command-line arguments
+const directoryPath = process.argv[2];
 
-// Main function to execute the script
-const main = async () => {
-    if (!dirPath) {
-        console.error('Please provide a directory path as an argument.');
-        process.exit(1);
-    }
-    
-    const guests = await getGuestNames(dirPath);
-    printGuestNames(guests);
-};
-
-// Call the main function to run the script
-main();
+// Call the main function if a directory path is provided
+if (directoryPath) {
+    printGuestList(directoryPath);
+} else {
+    console.log('Please provide a directory path.');
+}
