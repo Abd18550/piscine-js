@@ -1,59 +1,74 @@
 import http from 'http';
 import fs from 'fs';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { Buffer } from 'buffer';
 
-// Get the directory name
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-// Define the port
-const PORT = 5000;
-
-// Function to handle requests
-const requestHandler = (req, res) => {
-    if (req.method === 'POST') {
-        const guestName = req.url.substring(1);  // Extract guest name from URL
-        let body = '';
-
-        // Collect the request data
-        req.on('data', chunk => {
-            body += chunk.toString();
-        });
-
-        // When all data has been received
-        req.on('end', () => {
-            try {
-                // Parse the body as JSON
-                const guestData = JSON.parse(body);
-
-                // Save or replace the guest's data in a JSON file
-                const filePath = `${__dirname}/guests/${guestName}.json`;
-
-                fs.writeFile(filePath, JSON.stringify(guestData, null, 2), (err) => {
-                    if (err) {
-                        res.writeHead(500, { 'Content-Type': 'application/json' });
-                        res.end(JSON.stringify({ error: 'server failed' }));
-                    } else {
-                        res.writeHead(201, { 'Content-Type': 'application/json' });
-                        res.end(JSON.stringify(guestData));
-                    }
-                });
-            } catch (e) {
-                // Handle JSON parsing error
-                res.writeHead(500, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ error: 'server failed' }));
-            }
-        });
-    } else {
-        // Respond with 404 if method is not POST
-        res.writeHead(404, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'not found' }));
-    }
+// Allowed users and password
+const allowedUsers = {
+  Caleb_Squires: 'abracadabra',
+  Tyrique_Dalton: 'abracadabra',
+  Rahima_Young: 'abracadabra'
 };
 
-// Create and start the server
-const server = http.createServer(requestHandler);
+const PORT = 5000;
+
+const server = http.createServer((req, res) => {
+  // Handle Basic Authentication
+  const auth = req.headers['authorization'];
+
+  if (!auth) {
+    res.writeHead(401, { 'Content-Type': 'application/json', 'WWW-Authenticate': 'Basic' });
+    res.end(JSON.stringify({ message: 'Authorization Required' }));
+    return;
+  }
+
+  // Decode the Base64 authorization header
+  const credentials = Buffer.from(auth.split(' ')[1], 'base64').toString().split(':');
+  const username = credentials[0];
+  const password = credentials[1];
+
+  // Validate credentials
+  if (!allowedUsers[username] || allowedUsers[username] !== password) {
+    res.writeHead(401, { 'Content-Type': 'application/json', 'WWW-Authenticate': 'Basic' });
+    res.end(JSON.stringify({ message: 'Authorization Required' }));
+    return;
+  }
+
+  // Handle POST requests
+  if (req.method === 'POST') {
+    const guestName = req.url.slice(1); // Extract guest name from the URL
+
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk.toString();
+    });
+
+    req.on('end', () => {
+      // Parse and save the body as JSON
+      try {
+        const guestData = JSON.parse(body);
+        const filePath = `./guests/${guestName}.json`;
+
+        fs.writeFile(filePath, JSON.stringify(guestData, null, 2), (err) => {
+          if (err) {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ message: 'Internal Server Error' }));
+            return;
+          }
+
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(guestData));
+        });
+      } catch (error) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ message: 'Invalid JSON' }));
+      }
+    });
+  } else {
+    res.writeHead(405, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ message: 'Method Not Allowed' }));
+  }
+});
 
 server.listen(PORT, () => {
-    console.log(`Server is listening on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
