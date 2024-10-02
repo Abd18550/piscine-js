@@ -1,70 +1,59 @@
-import { createServer } from 'http';
-import { writeFile } from 'fs/promises';
-import { join } from 'path';
-import { Buffer } from 'buffer';
+import http from 'http';
+import fs from 'fs';
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
 
-// Define allowed usernames and password
-const allowedUsers = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
-const password = 'abracadabra';
+// Get the directory name
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const guestsDir = join(process.cwd(), 'guests');
+// Define the port
+const PORT = 5000;
 
-const server = createServer(async (req, res) => {
+// Function to handle requests
+const requestHandler = (req, res) => {
     if (req.method === 'POST') {
-        const authHeader = req.headers['authorization'];
-
-        // Check if the request has the Authorization header
-        if (!authHeader || !authHeader.startsWith('Basic ')) {
-            res.writeHead(401, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Authorization Required' }));
-            return;
-        }
-
-        // Decode the base64 encoded username and password
-        const base64Credentials = authHeader.split(' ')[1];
-        const credentials = Buffer.from(base64Credentials, 'base64').toString('utf8');
-        const [username, receivedPassword] = credentials.split(':');
-
-        // Check if username and password are valid
-        if (!allowedUsers.includes(username) || receivedPassword !== password) {
-            res.writeHead(401, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Authorization Required' }));
-            return;
-        }
-
-        // Proceed with handling the guest list update
-        const guestName = req.url.slice(1);
+        const guestName = req.url.substring(1);  // Extract guest name from URL
         let body = '';
 
+        // Collect the request data
         req.on('data', chunk => {
             body += chunk.toString();
         });
 
-        req.on('end', async () => {
+        // When all data has been received
+        req.on('end', () => {
             try {
-                const guestData = JSON.parse(body);  // Properly parse the JSON body
-                const guestFilePath = join(guestsDir, `${guestName}.json`);
+                // Parse the body as JSON
+                const guestData = JSON.parse(body);
 
-                // Write the guest data to the JSON file
-                await writeFile(guestFilePath, JSON.stringify(guestData, null, 2), 'utf8');
+                // Save or replace the guest's data in a JSON file
+                const filePath = `${__dirname}/guests/${guestName}.json`;
 
-                // Respond with 200 OK and the guest data as JSON
-                res.writeHead(200, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify(guestData));  // Send back the same guest data
-            } catch (err) {
-                // If any error occurs (e.g., JSON parsing or file writing), respond with 500
+                fs.writeFile(filePath, JSON.stringify(guestData, null, 2), (err) => {
+                    if (err) {
+                        res.writeHead(500, { 'Content-Type': 'application/json' });
+                        res.end(JSON.stringify({ error: 'server failed' }));
+                    } else {
+                        res.writeHead(201, { 'Content-Type': 'application/json' });
+                        res.end(JSON.stringify(guestData));
+                    }
+                });
+            } catch (e) {
+                // Handle JSON parsing error
                 res.writeHead(500, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ error: 'server failed' }));
             }
         });
     } else {
-        // Handle method not allowed (other than POST)
+        // Respond with 404 if method is not POST
         res.writeHead(404, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'method not allowed' }));
+        res.end(JSON.stringify({ error: 'not found' }));
     }
-});
+};
 
-const PORT = 5000;
+// Create and start the server
+const server = http.createServer(requestHandler);
+
 server.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
 });
