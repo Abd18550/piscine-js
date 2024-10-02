@@ -1,6 +1,7 @@
 import http from 'http';
 import fs from 'fs';
 import { Buffer } from 'buffer';
+import { join } from 'path';
 
 // Allowed users and password
 const allowedUsers = {
@@ -10,6 +11,7 @@ const allowedUsers = {
 };
 
 const PORT = 5000;
+const GUESTS_DIR = './guests';
 
 const server = http.createServer((req, res) => {
   // Handle Basic Authentication
@@ -46,7 +48,13 @@ const server = http.createServer((req, res) => {
       // Parse and save the body as JSON
       try {
         const guestData = JSON.parse(body);
-        const filePath = `./guests/${guestName}.json`;
+
+        // Ensure the guests directory exists
+        if (!fs.existsSync(GUESTS_DIR)) {
+          fs.mkdirSync(GUESTS_DIR);
+        }
+
+        const filePath = join(GUESTS_DIR, `${guestName}.json`);
 
         fs.writeFile(filePath, JSON.stringify(guestData, null, 2), (err) => {
           if (err) {
