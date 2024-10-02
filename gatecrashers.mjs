@@ -42,15 +42,17 @@ const server = createServer(async (req, res) => {
 
         req.on('end', async () => {
             try {
-                // Construct the file path and write the body content as is
+                const guestData = JSON.parse(body);  // Properly parse the JSON body
                 const guestFilePath = join(guestsDir, `${guestName}.json`);
-                await writeFile(guestFilePath, body, 'utf8');
 
-                // Respond with 201 Created
-                res.writeHead(201, { 'Content-Type': 'application/json' });
-                res.end(body);
+                // Write the guest data to the JSON file
+                await writeFile(guestFilePath, JSON.stringify(guestData, null, 2), 'utf8');
+
+                // Respond with 200 OK and the guest data as JSON
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify(guestData));  // Send back the same guest data
             } catch (err) {
-                // If any error occurs, respond with 500 Server Error
+                // If any error occurs (e.g., JSON parsing or file writing), respond with 500
                 res.writeHead(500, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ error: 'server failed' }));
             }
